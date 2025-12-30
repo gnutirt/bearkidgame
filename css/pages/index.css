@@ -1,0 +1,142 @@
+/* =========================
+   INDEX PAGE – KIDS GAME
+   Optimized for iPad Tablet
+   ========================= */
+
+/* ===== Header ===== */
+.app-header {
+  margin-bottom: 24px;
+}
+
+.app-header h1 {
+  font-size: 40px;
+}
+
+.app-header p {
+  font-size: 18px;
+  color: #555;
+}
+
+/* ===== Layout tổng ===== */
+main {
+  width: 100%;
+}
+
+/* ===== Game grid ===== */
+.game-list {
+  display: grid;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 10px 24px;
+}
+
+/* ===== Game card ===== */
+.game-card {
+  background: white;
+  border-radius: 32px;
+  padding: 40px 24px;
+  text-decoration: none;
+  color: #333;
+
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 280px;
+}
+
+.game-card:hover {
+  transform: scale(1.06);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+}
+
+.game-card:active {
+  transform: scale(0.96);
+}
+
+/* ===== Nội dung card ===== */
+.game-icon {
+  font-size: 88px;
+}
+
+.game-name {
+  font-size: 26px;
+  font-weight: bold;
+  margin-top: 14px;
+}
+
+.game-desc {
+  font-size: 16px;
+  color: #666;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* ===== Disabled game ===== */
+.game-card[style*="opacity"] {
+  pointer-events: none;
+}
+
+/* =========================
+   RESPONSIVE – AUTO DETECT
+   ========================= */
+
+/* iPad / Tablet – Landscape */
+@media (orientation: landscape) and (min-width: 1024px) {
+  .game-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* iPad / Tablet – Portrait */
+@media (orientation: portrait) and (min-width: 768px) {
+  .game-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .game-icon {
+    font-size: 76px;
+  }
+
+  .game-card {
+    min-height: 260px;
+  }
+}
+
+/* Phone */
+@media (max-width: 767px) {
+  .app-header h1 {
+    font-size: 30px;
+  }
+
+  .game-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .game-card {
+    min-height: 220px;
+    padding: 28px 16px;
+    border-radius: 24px;
+  }
+
+  .game-icon {
+    font-size: 64px;
+  }
+
+  .game-name {
+    font-size: 20px;
+  }
+}
+
+/* Desktop lớn */
+@media (min-width: 1400px) {
+  .game-list {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

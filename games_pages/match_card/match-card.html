@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Match Card</title>
+
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/games/match_card.css">
+</head>
+<body>
+
+<header class="game-header">
+  <h1>🧠 Match Card</h1>
+  <p>Chọn 2 hình giống nhau nhé!</p>
+</header>
+
+<main class="game-wrapper">
+  <div id="levelInfo" class="level-info"></div>
+  <div id="gameBoard" class="game-board"></div>
+</main>
+
+<!-- POPUP -->
+<div id="winPopup" class="popup hidden">
+  <div class="popup-content">
+    <h2>🎉 Bé giỏi quá!</h2>
+    <p id="popupText"></p>
+    <button class="btn" onclick="nextLevel()">➡️ Level tiếp</button>
+  </div>
+</div>
+
+<script src="../../js/games/match-card.js"></script>
+</body>
+</html>

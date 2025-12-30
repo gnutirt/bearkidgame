@@ -1,0 +1,21 @@
+body {
+  font-family: "Comic Sans MS", Arial, sans-serif;
+  background: #f2f7ff;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+.game-title {
+  color: #333;
+}
+
+.btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
