@@ -1,9 +1,30 @@
 /* =========================
-   MATCH CARD – AUTO LEVEL
+   MATCH CARD – AUTO LEVEL (FIXED)
    ========================= */
 
 const IMAGES = ["dog.png","cat.png","lion.png","tiger.png"];
-const ICONS  = ["🐶","🐱","🦁","🐯","🐵","🐸","🐼","🦊"];
+const ANIMALS = [
+  "🐶","🐱","🦁","🐯","🐵","🐸","🐼","🦊",
+  "🐰","🐮","🐷","🐔","🦄","🐨","🐙","🐢"
+];
+const WEATHER = [
+  "☀️",  // nắng
+  "🌤️", // nắng nhẹ
+  "🌥️", // nhiều mây
+  "☁️",  // mây
+  "🌧️", // mưa
+  "⛈️", // mưa giông
+  "❄️",  // tuyết
+  "🌈", // cầu vồng
+  "💨", // gió
+  "🌪️"  // lốc xoáy
+];
+const FUN_ICONS = [
+  "⭐","❤️","🍎","🍌","🍓","🚗","🚕","✈️",
+  "⚽","🏀","🎈","🎁","🎵","🎨","🧩","🪁"
+];
+const THEMES = [ANIMALS, WEATHER, FUN_ICONS];
+const ICONS = THEMES[Math.floor(Math.random() * THEMES.length)];
 const IMAGE_PATH = "../../assets/match_card/images/";
 
 const LEVELS = [
@@ -23,8 +44,9 @@ let matchedCount = 0;
    START GAME
    ========================= */
 function startGame() {
-  const board = document.getElementById("gameBoard");
-  const levelInfo = document.getElementById("levelInfo");
+    const ICONS = THEMES[Math.floor(Math.random() * THEMES.length)];
+    const board = document.getElementById("gameBoard");
+    const levelInfo = document.getElementById("levelInfo");
 
   board.innerHTML = "";
   matchedCount = 0;
@@ -33,20 +55,31 @@ function startGame() {
 
   const level = LEVELS[currentLevel];
   levelInfo.textContent = `Level: ${level.name}`;
-
-  board.style.gridTemplateColumns = `repeat(${level.cols}, 1fr)`;
+  board.style.gridTemplateColumns = `repeat(${level.cols}, 144px)`;
+  board.style.justifyContent = "center";
 
   const assets = [
-    ...IMAGES.map(v => ({type:"img", val:v})),
-    ...ICONS.map(v => ({type:"icon", val:v}))
+    ...IMAGES.map(v => ({ type:"img",  val:v })),
+    ...ICONS.map(v  => ({ type:"icon", val:v }))
   ];
 
-  const selected = assets.slice(0, level.pairs);
-  cards = [...selected, ...selected].sort(() => Math.random() - 0.5);
+ 
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  const selected = shuffle([...assets]).slice(0, level.pairs);
+  cards = shuffle([...selected, ...selected]);
 
   cards.forEach(asset => {
     const card = document.createElement("div");
     card.className = "card";
+
+    const scale = document.createElement("div");
+    scale.className = "card-scale";
 
     const inner = document.createElement("div");
     inner.className = "card-inner";
@@ -70,9 +103,10 @@ function startGame() {
     }
 
     inner.append(front, back);
-    card.appendChild(inner);
-    card.onclick = () => flipCard(card, asset.val);
+    scale.appendChild(inner);
+    card.appendChild(scale);
 
+    card.onclick = () => flipCard(card, asset.val);
     board.appendChild(card);
   });
 }
@@ -81,7 +115,11 @@ function startGame() {
    FLIP LOGIC
    ========================= */
 function flipCard(card, value) {
-  if (lockBoard || card.classList.contains("flipped")) return;
+  if (
+    lockBoard ||
+    card.classList.contains("flipped") ||
+    card.classList.contains("matched")
+  ) return;
 
   card.classList.add("flipped");
 
@@ -91,22 +129,26 @@ function flipCard(card, value) {
   }
 
   if (firstCard.value === value) {
-    // MATCH THÀNH CÔNG
-    firstCard.card.classList.add("matched");
-    card.classList.add("matched");
+    const card1 = firstCard.card;
+    const card2 = card;
 
-    // 🎆 tạo hiệu ứng sao
-    createStars(firstCard.card);
-    createStars(card);
+    card1.classList.add("matched");
+    card2.classList.add("matched");
+
+    createStars(card1);
+    createStars(card2);
 
     setTimeout(() => {
-    firstCard.card.classList.add("hide");
-    card.classList.add("hide");
+    card1.classList.add("hide");
+    card2.classList.add("hide");
+
+    // KHÔNG remove → giữ vị trí grid
+    card1.style.pointerEvents = "none";
+    card2.style.pointerEvents = "none";
     }, 400);
 
     matchedCount += 2;
     firstCard = null;
-
 
     if (matchedCount === cards.length) {
       showWin();
@@ -136,19 +178,13 @@ function nextLevel() {
   document.getElementById("winPopup").classList.add("hidden");
   document.body.style.overflow = "";
 
-  if (currentLevel < LEVELS.length - 1) {
-    currentLevel++;
-  } else {
-    currentLevel = 0; // hoặc giữ Expert
-  }
-
-  startGame(); // ✅ CHƠI LIỀN
+  currentLevel = (currentLevel + 1) % LEVELS.length;
+  startGame();
 }
 
 /* =========================
-   AUTO START
+   STARS
    ========================= */
-window.onload = startGame;
 function createStars(card) {
   const rect = card.getBoundingClientRect();
 
@@ -157,16 +193,21 @@ function createStars(card) {
     star.className = "star";
     star.textContent = "⭐";
 
-    // vị trí giữa card
     star.style.left = rect.left + rect.width / 2 + "px";
-    star.style.top = rect.top + rect.height / 2 + "px";
+    star.style.top  = rect.top  + rect.height / 2 + "px";
 
-    // random hướng bay
     star.style.setProperty("--dx", Math.random());
     star.style.setProperty("--dy", Math.random());
 
     document.body.appendChild(star);
-
     setTimeout(() => star.remove(), 600);
   }
 }
+function goHome() {
+  window.location.href = "../../index.html";
+}
+
+/* =========================
+   AUTO START
+   ========================= */
+window.onload = startGame;

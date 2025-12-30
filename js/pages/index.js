@@ -6,6 +6,13 @@ const games = [
     desc: "Rèn trí nhớ",
     link: "games_pages/match_card/match-card.html"
   },
+    {
+    id: "match_card_num",
+    icon: "🔢",
+    name: "Match Number",
+    desc: "Rèn trí nhớ số",
+    link: "games_pages/match_card_num/match-card-num.html"
+  },
   {
     id: "coming_soon",
     icon: "➕",

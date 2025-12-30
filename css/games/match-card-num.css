@@ -1,0 +1,272 @@
+/* =========================
+   COMMON
+   ========================= */
+.hidden {
+  display: none;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   GAME LAYOUT
+   ========================= */
+.game-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.level-info {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.game-board {
+  display: grid;
+  gap: 22px;
+  margin: 24px 0;
+  perspective: 1000px;
+}
+
+/* =========================
+   CARD SIZE (+20%)
+   ========================= */
+.card {
+  width: 144px;
+  height: 180px;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+/* =========================
+   SCALE LAYER (POP / DISAPPEAR)
+   ========================= */
+.card-scale {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  border-radius: 22px;
+  transition: transform 0.6s;
+}
+
+/* =========================
+   INNER (FLIP ONLY)
+   ========================= */
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+  background: #ffffff;
+  border-radius: 22px;
+
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* =========================
+   CARD FACES
+   ========================= */
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* front */
+.card-front {
+  background: #4a90e2;
+  font-size: 84px;
+  box-shadow: inset 0 0 0 4px rgba(255,255,255,0.35);
+}
+
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  
+}
+
+/* back */
+.card-back {
+  background: white;
+  transform: rotateY(180deg);
+  position: relative;
+}
+
+.card-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-back .icon {
+  font-size: 88px;
+}
+
+/* =========================
+   MATCH EFFECT (CLEAN)
+   ========================= */
+.card.matched {
+  pointer-events: none;
+}
+
+/* POP chỉ ở scale layer */
+.card.matched .card-scale {
+  animation: match-pop 0.4s ease-out;
+}
+
+/* nền xanh dưới ảnh */
+.card.matched .card-back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  border-radius: 22px;
+  z-index: 0;
+}
+
+/* ảnh/icon luôn nằm trên nền */
+.card-back img,
+.card-back .icon {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   DISAPPEAR (SCALE LAYER)
+   ========================= */
+.card.matched.hide .card-scale {
+  animation: card-disappear 0.4s forwards;
+  opacity: 0;
+  transform: scale(0.2);
+}
+
+/* =========================
+   STAR EFFECT
+   ========================= */
+.star {
+  position: absolute;
+  font-size: 46px;
+  pointer-events: none;
+  animation: star-fly 0.6s ease-out forwards;
+}
+
+/* =========================
+   ANIMATIONS
+   ========================= */
+@keyframes match-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes card-disappear {
+  to {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes star-fly {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(
+      calc(-36px + 72px * var(--dx)),
+      calc(-36px + 72px * var(--dy))
+    ) scale(0.3);
+  }
+}
+
+/* =========================
+   POPUP
+   ========================= */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.popup.hidden {
+  display: none;
+}
+
+.popup-content {
+  background: white;
+  padding: 36px 44px;
+  border-radius: 28px;
+  text-align: center;
+  min-width: 320px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.popup-content h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+/* =========================
+   EXIT BUTTON (TOP LEFT)
+   ========================= */
+.exit-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+
+  background: #ff5c5c;
+  color: white;
+  font-size: 36px;
+  font-weight: bold;
+
+  border: none;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  z-index: 10000;
+}
+
+/* hiệu ứng khi bấm */
+.exit-btn:active {
+  transform: scale(0.92);
+}
+
+/* iPad / màn to → nút còn to hơn */
+@media (min-width: 768px) {
+  .exit-btn {
+    width: 72px;
+    height: 72px;
+    font-size: 40px;
+  }
+}
