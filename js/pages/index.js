@@ -13,6 +13,13 @@ const games = [
     desc: "Rèn trí nhớ số",
     link: "games_pages/match_card_num/match-card-num.html"
   },
+    {
+    id: "dino_stack",
+    icon: "🦖",
+    name: "Dino Stack",
+    desc: "Xếp Hình Khủng Long",
+    link: "games_pages/dino_stack/dino-stack.html"
+  },
   {
     id: "coming_soon",
     icon: "➕",

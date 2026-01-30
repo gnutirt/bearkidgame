@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>🦖 Dino Stack</title>
+
+  <link rel="stylesheet" href="../../css/common.css" />
+  <link rel="stylesheet" href="../../css/games/dino-stack.css" />
+  <!-- SVGPathSeg polyfill (BẮT BUỘC cho Matter.Svg) -->
+  <!-- <script src="https://unpkg.com/pathseg@1.2.1/pathseg.js"></script> -->
+  <!-- Matter.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head>
+<body>
+
+  <!-- EXIT -->
+  <a class="exit-btn" href="../../index.html">✖</a>
+
+  <!-- SCORE -->
+  <div class="score-box">
+    🏆 Điểm: <span id="score">0</span>
+  </div>
+
+  <!-- GAME -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- CONTROLS -->
+ <div class="controls" style="display: flex; gap: 20px; justify-content: center; align-items: center;">
+    <button id="leftBtn" style="width: 110px; height: 110px; font-size: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;">⬅️</button>
+    
+    <button id="rotateBtn" style="width: 110px; height: 110px; font-size: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;">🔄</button>
+    
+    <button id="dropBtn" style="width: 110px; height: 110px; font-size: 80px; display: flex; align-items: center; justify-content: center; line-height: 1; padding-top: 10px; cursor: pointer;">🔻</button>
+    
+    <button id="rightBtn" style="width: 110px; height: 110px; font-size: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;">➡️</button>
+</div>
+<!-- GAME OVER POPUP -->
+<div id="gameOverPopup" class="game-over hidden">
+  <div class="game-over-content">
+    <h2>🦖 Game Over!</h2>
+    <p>🏆 Bé đạt được <b><span id="finalScore">0</span></b> điểm</p>
+
+    <div class="game-over-buttons">
+      <button id="restartBtn">🔁 Chơi lại</button>
+      <a href="../../index.html">🏠 Trang chính</a>
+    </div>
+  </div>
+</div>
+  <script src="../../js/games/dino-stack.js"></script>
+
+
+
+</body>
+</html>
